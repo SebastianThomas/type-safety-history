@@ -22,4 +22,15 @@ spec:
   resources:
     requests: { cpu: 50m, memory: 256Mi }
     limits: { memory: 768Mi }
+  # 0 = straight to fast shutdown; the 180 s default outlasts the node's 30 s shutdown budget.
+  smartShutdownTimeout: 0
+  # Keep: Ubuntu 26.04's AppArmor blocks Postgres' SIGURG wake-ups, see homelab-infra docs/postgres-apparmor.md.
+  podSecurityContext:
+    appArmorProfile: { type: Unconfined }
+    # Restated because setting podSecurityContext replaces the operator's defaults.
+    runAsNonRoot: true
+    runAsUser: 26
+    runAsGroup: 26
+    fsGroup: 26
+    seccompProfile: { type: RuntimeDefault }
 
