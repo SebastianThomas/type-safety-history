@@ -10,3 +10,5 @@ __pycache__/
 
 scripts/set-curator-token.sh
 
+**/.DS_Store
+
