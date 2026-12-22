@@ -19,9 +19,10 @@ spec:
       owner: type_safety_history
       postInitApplicationSQL:
         - CREATE EXTENSION IF NOT EXISTS pg_trgm
+  # Requests = limits: "Guaranteed", so when memory runs out every other pod is killed first.
   resources:
-    requests: { cpu: 50m, memory: 256Mi }
-    limits: { memory: 768Mi }
+    requests: { cpu: 1, memory: 384Mi }
+    limits: { cpu: 1, memory: 384Mi }
   # 0 = straight to fast shutdown; the 180 s default outlasts the node's 30 s shutdown budget.
   smartShutdownTimeout: 0
   # Keep: Ubuntu 26.04's AppArmor blocks Postgres' SIGURG wake-ups, see homelab-infra docs/postgres-apparmor.md.
