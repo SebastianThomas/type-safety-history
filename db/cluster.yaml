@@ -4,6 +4,7 @@ metadata:
   name: type-safety-history-db
 spec:
   instances: 1
+  enablePDB: false
   imageCatalogRef:
     apiGroup: postgresql.cnpg.io
     kind: ClusterImageCatalog
