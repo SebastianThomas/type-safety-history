@@ -998,7 +998,7 @@ async fn merge_work(
     Ok(())
 }
 
-async fn json_rows(state: &AppState, query: &str, id: Uuid) -> Result<Value, ApiError> {
+async fn json_rows(state: &AppState, query: &'static str, id: Uuid) -> Result<Value, ApiError> {
     let rows: Vec<Value> = sqlx::query_scalar(query)
         .bind(id)
         .fetch_all(&state.db)

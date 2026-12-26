@@ -91,7 +91,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
+      - uses: astral-sh/setup-uv@v10.4.2
         with: { enable-cache: true }
       - run: uv sync --project ml --all-groups
       - run: uv run --project ml ruff format --check scripts ml
@@ -120,7 +120,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
-      - uses: astral-sh/setup-uv@v7
+      - uses: astral-sh/setup-uv@v10.4.2
         with: { enable-cache: true }
       - uses: Swatinem/rust-cache@v2
       - run: cargo build --workspace
@@ -171,10 +171,10 @@ jobs:
           severity: HIGH,CRITICAL
           exit-code: "1"
           ignore-unfixed: true
-          version: v0.76.2
+          version: v0.77.0
       - name: Generate SPDX SBOM
         if: always()
-        uses: anchore/sbom-action@v0.24.3
+        uses: anchore/sbom-action@v0.24.4
         with:
           path: .
           format: spdx-json
